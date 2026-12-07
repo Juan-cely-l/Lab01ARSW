@@ -17,7 +17,6 @@ public class HostBlackListsValidator {
         return checkHost(ipAddress, 1);
     }
 
-    // Versión con N hilos que devuelve CheckResult
     public CheckResult checkHost(String ipAddress, int numThreads) {
         List<Integer> blackListOccurrences = new LinkedList<>();
         int occurrencesCount = 0;
@@ -75,7 +74,6 @@ public class HostBlackListsValidator {
         return new CheckResult(blackListOccurrences, reviewedServers);
     }
 
-    // Clase para encapsular resultados
     public static class CheckResult {
         private final List<Integer> occurrences;
         private final int checkedListsCount;

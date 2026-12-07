@@ -1,0 +1,39 @@
+package edu.eci.arsw.blacklistvalidator;
+import edu.eci.arsw.spamkeywordsdatasource.HostBlacklistsDataSourceFacade;
+
+import java.util.LinkedList;
+
+public class BlacklistSearchTrhead extends Thread{
+    private Integer IP;
+    private Integer server0;
+    private Integer servern;
+    private HostBlacklistsDataSourceFacade datasource;
+    private  Integer ocurrencesCount;
+    private LinkedList<Integer> blackListOcurrences;
+
+   public BlacklistSearchTrhead(Integer IP, Integer server0, Integer servern, HostBlacklistsDataSourceFacade datasource, Integer ocurrencesCount, LinkedList<Integer> blackListOcurrences){
+       this.IP=IP;
+       this.server0=server0;
+       this.servern=servern;
+       this.datasource=datasource;
+       this.ocurrencesCount=0;
+       this.blackListOcurrences=blackListOcurrences;
+   }
+    public void run (){
+       for(Integer i=server0;i< servern&&ocurrencesCount<5;i++){
+           if (datasource.isInBlacklistServer(i,IP)){
+               ocurrencesCount++;
+               blackListOcurrences.add(i);}
+           
+
+       }
+
+    }
+
+    public Integer getOcurrencesCount() {
+        return ocurrencesCount;
+    }
+    public LinkedList<Integer> getBlackListOcurrences() {
+        return blackListOcurrences;
+    }
+}
